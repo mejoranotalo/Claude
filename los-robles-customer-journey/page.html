@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Del norte a Los Robles</title>
+<meta name="claude:search" content="Explainer interactivo en español sobre el viaje de compra de una casa en Cayumapu, Valdivia. Dos figuras isométricas: una máquina que evalúa el crédito hipotecario en siete instituciones en paralelo, con controles de renta, deudas, pie, score y plazo, y una escalera de doce etapas desde el aviso hasta las llaves. Fondo claro, trazo fino y acento azul. También: customer journey, simulador hipotecario.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&display=swap">
+<style>
+/*KITCSS*/
+:root{color-scheme:light;--bg:#f3f4f5;--card:#fff;--ink:#14161a;--soft:#4c515a;--line:#d9dce0;--blue:#1f4dff;--red:#e4002b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.5 "Inter Tight",Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1280px;margin:auto;padding:0 28px 72px}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,76px);font-weight:800;line-height:1;letter-spacing:-.035em}
+h2{font-size:clamp(30px,3.8vw,48px);font-weight:800;line-height:1.05;letter-spacing:-.03em}
+h3{font-size:22px;font-weight:800;line-height:1.2;letter-spacing:-.015em}
+header{padding:52px 0 44px;display:grid;grid-template-columns:1.35fr 1fr;gap:24px 56px;align-items:end}
+header p,.lead{font-size:20px;color:var(--soft);max-width:40em;text-wrap:pretty}
+.lead{margin:12px 0 26px}
+.card{background:var(--card);border-radius:22px;box-shadow:0 1px 0 #fff inset,0 24px 60px -34px #1c274c55}
+section+section{margin-top:84px}
+.iso{--anatomy-paper:#fff;--anatomy-weight:.8px;--anatomy-hi:#2a2e36;--anatomy-mid:#8b9099;--anatomy-lo:#b3b8c0;--anatomy-faint:#d5d8dd;--anatomy-halo:#6d7690;--anatomy-halo-opacity:.28}
+.iso .iso-face-text{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;letter-spacing:-.01em}
+.iso .iso-face-text[data-tone=hi]{fill:var(--ink)}
+.blue{--anatomy-paper:#1f4dff;--anatomy-top:#4a70ff;--anatomy-shade-0:#1437c4;--anatomy-shade-1:#183fdc;--anatomy-shade-2:#1f4dff;--anatomy-shade-3:#2f5aff;--anatomy-hi:#0f2c9e;--anatomy-mid:#0f2c9e;--anatomy-faint:#8fa6ff}
+.red{--anatomy-paper:#e4002b;--anatomy-top:#ff3355;--anatomy-shade-0:#b80023;--anatomy-shade-1:#cc0027;--anatomy-shade-2:#e4002b;--anatomy-shade-3:#ee1a41;--anatomy-hi:#8f001b;--anatomy-mid:#8f001b;--anatomy-lo:#8f001b;--anatomy-faint:#ff9aac}
+.green{--anatomy-paper:#12a150;--anatomy-top:#3fd47f;--anatomy-shade-0:#0b7a3b;--anatomy-shade-1:#0e8c45;--anatomy-shade-2:#12a150;--anatomy-shade-3:#1db861;--anatomy-hi:#075c2b;--anatomy-mid:#075c2b;--anatomy-faint:#a8f0c6;--glow:#19c463}
+.red{--glow:#e4002b}
+.glow{fill:var(--glow);opacity:.32;filter:blur(6px)}
+.ghost{--anatomy-top:#eef0f3;--anatomy-hi:#8b9099}
+.dark{--anatomy-paper:#2a2e36;--anatomy-top:#454b56;--anatomy-shade-0:#17191e;--anatomy-shade-1:#1e2127;--anatomy-shade-2:#2a2e36;--anatomy-shade-3:#343943;--anatomy-hi:#101216;--anatomy-mid:#101216;--anatomy-faint:#5d6470}
+.brick{--anatomy-shade-0:#a9563c;--anatomy-shade-1:#b86148;--anatomy-shade-2:#c86d52;--anatomy-shade-3:#d27a5f;--anatomy-top:#d98c73;--anatomy-mid:#7d3c28;--anatomy-hi:#7d3c28;--anatomy-lo:#a9563c}
+.wood{--anatomy-shade-0:#a87d4d;--anatomy-shade-1:#b98c5a;--anatomy-shade-2:#c99b67;--anatomy-shade-3:#d3a875;--anatomy-top:#ddb685;--anatomy-mid:#77542c;--anatomy-hi:#77542c;--anatomy-lo:#a87d4d}
+.tree{--anatomy-paper:#4b8a57;--anatomy-shade-0:#35693f;--anatomy-shade-1:#3f784a;--anatomy-shade-2:#4b8a57;--anatomy-shade-3:#589963;--anatomy-top:#6bab76;--anatomy-hi:#274f30;--anatomy-mid:#274f30;--anatomy-faint:#8cc096}
+.iso-fill,.iso-shade,.iso-top{transition:fill .45s}
+.lane{cursor:pointer}
+.lane .tile .iso-edge{stroke-width:1px}
+.lane.sel .tile .iso-edge{stroke:var(--blue);stroke-width:2.6px}
+.hint{display:none;padding:0 20px 14px;font-size:16px;color:var(--soft)}
+.machine{display:grid;grid-template-columns:minmax(0,1fr) 340px;overflow:hidden}
+.stage{padding:18px 8px 8px 18px;align-self:center}
+svg{display:block;width:100%;height:auto}
+.controls{padding:28px 28px 24px;border-left:1px solid var(--line);display:grid;gap:17px;align-content:center}
+.controls label{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:17px;color:var(--soft)}
+.controls output{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{grid-column:1/-1;width:100%;height:32px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--blue) var(--p),#dfe2e7 var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 2px var(--blue),0 4px 10px #1c274c40}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:#dfe2e7}
+input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--blue)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.verdict{grid-column:1/-1;background:var(--blue);color:#fff;padding:20px 28px;font-size:22px;font-weight:700;line-height:1.3;transition:background .4s}
+.verdict.no{background:var(--ink)}
+.under{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;margin-top:36px}
+.under h3{margin-bottom:12px}
+.banks{display:grid}
+.banks h4{margin:22px 0 8px;font-size:18px;font-weight:800;display:flex;justify-content:space-between}.banks h4:first-child{margin-top:0}.banks h4 span{color:var(--soft);font-weight:500}
+.bank{font:inherit;color:inherit;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:13px 12px;display:grid;grid-template-columns:44px 1fr auto;gap:5px 14px;cursor:pointer}
+.bank:hover{background:#fff9}
+.bank[aria-pressed=true]{background:#fff;box-shadow:0 0 0 2px var(--blue);border-radius:12px;border-color:transparent}
+.bank b{font-weight:800;font-variant-numeric:tabular-nums}
+.bank em{font-style:normal;font-size:14px;font-weight:700;background:var(--blue);color:#fff;border-radius:7px;padding:2px 8px;margin-left:4px;white-space:nowrap}
+.logo{position:relative;grid-row:span 3;align-self:start;width:44px;height:44px;border-radius:12px;background:#2a2e36;color:#fff;font-weight:800;font-size:15px;letter-spacing:-.02em;display:grid;place-items:center}.logo::after{content:"";position:absolute;right:-4px;top:-4px;width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid var(--bg)}.logo.yes::after{background:#12a150}
+.bank .ok{color:var(--blue)}.bank .bad{color:var(--red)}
+.bar{grid-column:2/-1;height:8px;border-radius:8px;background:#dfe2e7;overflow:hidden}.bar span{display:block;height:100%;border-radius:8px;background:#8b93a1}.yes .bar span{background:var(--blue)}
+.bank i{font-style:normal;color:var(--soft);font-size:16px;line-height:1.35;grid-column:2/-1;display:flex;justify-content:space-between;gap:0 14px;flex-wrap:wrap}
+.why{display:inline-flex;align-items:center;gap:7px}.why svg{width:26px;height:28px;flex:none}.why.hit{color:var(--ink)}
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:30px 0 48px}
+.legend div{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center}.legend svg{width:64px;height:68px}
+.legend p{font-size:16px;line-height:1.35;color:var(--soft);text-wrap:pretty}.legend b{display:block;font-size:19px;font-weight:800;color:var(--ink)}
+.sheet{--anatomy-shade-3:#fff;--anatomy-mid:#8b9099}
+.white{--anatomy-shade-2:#fff}
+#gatebar{align-self:center;margin-left:auto;font-weight:700;padding:11px 18px;border-radius:14px;color:#fff;background:#0e8c45;text-wrap:wrap}#gatebar.no{background:var(--red)}
+.rule{display:grid;grid-template-columns:44px 1fr auto;gap:2px 12px;padding:13px 10px;border-top:1px solid var(--line);align-items:center}
+.rule svg{width:44px;height:46px;grid-row:span 2}
+.rule b{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rule span{color:var(--soft);font-size:16px;grid-column:2/-1;line-height:1.4}
+.rule.min{background:#fff;border-radius:12px;box-shadow:0 0 0 2px var(--red);border-color:transparent}
+.rule.min b{color:var(--red)}.rule.min.goal{box-shadow:0 0 0 2px var(--blue)}.rule.min.goal b{color:var(--blue)}
+.rule.lone{grid-template-columns:1fr auto}.rule.lone span{grid-column:1/-1}
+.note{font-size:16px;color:var(--soft);margin-top:22px;max-width:62em;text-wrap:pretty}
+#trip{overflow:hidden}
+#trip .view{padding:22px 14px 6px}
+#j{overflow:hidden}
+.cap.on{--anatomy-top:#dbe4ff;--anatomy-shade-3:#7f9bff;--anatomy-shade-2:#6b8bff;--anatomy-shade-1:#5c7dfa;--anatomy-shade-0:#4a6bec;--anatomy-mid:#1f4dff;--anatomy-faint:#9db2ff}
+.st{cursor:pointer}
+.nav{display:grid;grid-template-columns:repeat(12,1fr);border-top:1px solid var(--line)}
+.nav button{font:inherit;font-size:15px;line-height:1.2;color:var(--soft);background:none;border:0;border-top:4px solid transparent;margin-top:-1px;padding:12px 6px 14px;cursor:pointer;display:grid;gap:3px;align-content:start;text-align:left;hyphens:auto}
+.nav button b{font-weight:800;color:var(--ink);font-size:18px}
+.nav button.done{border-top-color:#9db2ff}
+.nav button[aria-current=step]{border-top-color:var(--blue);background:#f1f4ff;color:var(--ink)}
+.nav button.off b{color:#a0a5ae}
+.detail{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.25fr;gap:28px;padding:28px;border-top:1px solid var(--line);min-height:236px}
+.detail dt{font-weight:800;margin-bottom:4px}.detail dd{margin:0;color:var(--soft);text-wrap:pretty}
+.detail dl{margin:0}
+.pct{font-size:64px;font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--blue);font-variant-numeric:tabular-nums}
+.pct small{display:block;font-size:16px;font-weight:500;letter-spacing:0;color:var(--soft);margin-top:4px}
+.detail h3{font-size:26px;margin-bottom:12px}
+.go{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+.go button{font:inherit;font-weight:700;min-height:48px;padding:0 20px;border-radius:14px;border:0;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 0 0 1px var(--line)}
+.go .main{background:var(--blue);color:#fff;box-shadow:none}
+.alert{color:var(--red)!important;font-weight:700}
+@media(max-width:1000px){.machine{grid-template-columns:1fr}.controls{border-left:0;border-top:1px solid var(--line);grid-template-columns:1fr 1fr;gap:18px 28px}.under{grid-template-columns:1fr}.legend{grid-template-columns:1fr 1fr}.detail{grid-template-columns:1fr 1fr}header{grid-template-columns:1fr}.nav button span{display:none}.nav button{text-align:center;padding:12px 0}}
+@media(max-width:620px){main{padding:0 16px 56px}header{padding:32px 0 30px}.stage{overflow-x:auto;padding:14px 0 4px}#m{width:640px;max-width:none}.hint{display:block!important}.bank b,#gatebar{font-size:16px}.bank{gap:5px 10px}.controls{grid-template-columns:1fr;padding:22px 20px}.nav{grid-template-columns:repeat(6,1fr)}.nav button{min-height:46px}.detail{grid-template-columns:1fr;gap:18px;padding:22px 20px}.verdict{padding:18px 20px;font-size:20px}.legend{grid-template-columns:1fr;gap:16px}#gatebar{margin:0;width:100%}section+section{margin-top:64px}.go{gap:8px}.go button{padding:0 11px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body class="iso" data-theme="light"><main>
+<header><h1>Del norte a Los&nbsp;Robles</h1>
+<p>El viaje de un minero con turnos 7x7 o 14x14 que decide vivir en el sur: Cayumapu, Valdivia, a unos 10 minutos del aeropuerto Pichoy. Casa de 161 m² en 5.000 m², a 11.000 UF</p></header>
+
+<section aria-labelledby="t1"><h2 id="t1">Una carpeta, siete evaluaciones a la vez</h2>
+<p class="lead">El crédito de cada institución avanza por su riel y se detiene en el primer tope que encuentra. El arco azul marca lo que pides. Luz verde: lo cubre. Luz roja: se queda corto, y el tope en rojo muestra por qué</p>
+<div class="card machine"><div class="stage"><svg id="m" class="iso-svg" role="img" aria-label="Banco de pruebas con siete rieles, uno por institución. En cada riel un carro azul muestra el crédito y se detiene en el tope más cercano."></svg></div>
+<p class="hint">Desliza la figura para ver la carpeta de entrada</p><div class="controls" id="controls"></div><p class="verdict" id="verdict" aria-live="polite"></p></div>
+<div class="legend" id="legend"></div>
+<div class="under"><div><h3>Quién cubre tu crédito</h3><div class="banks" id="banks"></div></div>
+<div><h3 id="ftitle"></h3><div id="rules"></div></div></div>
+<p class="note">Políticas y tasas referenciales, tomadas de la demo de ClaraConta: confírmalas con cada institución. UF a $39.000. La tasa se muestra sin ajuste por score. El 80% se aplica a todas, también a BancoEstado. El dividendo no incluye seguros. Esto es una simulación educativa y no reemplaza una evaluación bancaria</p></section>
+
+<section aria-labelledby="t2"><h2 id="t2">Doce etapas, del aviso a las llaves</h2>
+<p class="lead">La altura de cada pilar es la certeza de compra. La carpeta azul sube a medida que se resuelve cada duda</p>
+<div class="go"><button class="main" id="play">Recorrer el viaje</button><button id="prev">Anterior</button><button id="next">Siguiente</button><p id="gatebar"></p></div>
+<div class="card" id="trip"><div class="view"><svg id="j" class="iso-svg" role="img" aria-label="Escalera de doce pilares, uno por etapa, cada uno más alto que el anterior. Al final está la casa."></svg></div>
+<nav class="nav" id="nav" aria-label="Etapas"></nav><div class="detail" id="detail" aria-live="polite"></div></div>
+<p class="note">Los porcentajes de certeza son ilustrativos. Las etapas 5, 6 y 7 usan los resultados de la máquina de arriba: si ninguna institución cubre el crédito, la barrera de la preaprobación se cierra</p></section>
+</main><script type="module">
+/*KIT*/
+/*APP*/
+</script></body></html>
