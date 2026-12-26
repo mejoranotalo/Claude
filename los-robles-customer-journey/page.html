@@ -70,6 +70,13 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .legend div{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center}.legend svg{width:64px;height:68px}
 .legend p{font-size:16px;line-height:1.35;color:var(--soft);text-wrap:pretty}.legend b{display:block;font-size:19px;font-weight:800;color:var(--ink)}
 .sheet{--anatomy-shade-3:#fff;--anatomy-mid:#8b9099}
+.bot{pointer-events:none}.bot circle{stroke-width:1.1}.limb path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.metal .edge{stroke:#7d828b}.metal .fill{stroke:#eceef1}.pants .edge{stroke:#101216}.pants .fill{stroke:#3a404b}.shoe .edge{stroke:#7d828b}.shoe .fill{stroke:#fff}.shirt .edge{stroke:#0f2c9e}.shirt .fill{stroke:#4a70ff}.hand .edge{stroke:#8a5638}.hand .fill{stroke:#efbd98}
+.skin{fill:#efbd98;stroke:#8a5638}.hair{fill:#2a2e36}.ink{fill:#14161a}.smile{fill:none;stroke:#14161a;stroke-width:1.7;stroke-linecap:round}
+.eye{fill:none;stroke:#7fe3ff;stroke-width:3;stroke-linecap:round;transition:stroke .3s;animation:blink 4.6s infinite}.wait .eye{stroke:#ff6b83}
+.f1{fill:#6f93ff;opacity:.75}.f2{fill:#e6f3ff}.flame{animation:burn .22s ease-in-out infinite alternate}.fly .flame{animation-name:boost}
+.hover{animation:hover 2.8s ease-in-out infinite}.arm{transform:rotate(-30deg);transition:transform .6s cubic-bezier(.3,1.4,.5,1)}.wait .arm{transform:rotate(48deg)}.won .arm{transform:rotate(-56deg)}.wag{animation:wag 1.6s ease-in-out infinite}.wait .wag{animation:none}
+@keyframes hover{50%{transform:translateY(-7px)}}@keyframes burn{from{transform:scale(1,.8)}to{transform:scale(.88,1.05)}}@keyframes boost{from{transform:scale(1.1,1.35)}to{transform:scale(.95,1.75)}}@keyframes wag{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 .white{--anatomy-shade-2:#fff}
 #gatebar{align-self:center;margin-left:auto;font-weight:700;padding:11px 18px;border-radius:14px;color:#fff;background:#0e8c45;text-wrap:wrap}#gatebar.no{background:var(--red)}
 .rule{display:grid;grid-template-columns:44px 1fr auto;gap:2px 12px;padding:13px 10px;border-top:1px solid var(--line);align-items:center}
@@ -103,7 +110,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .alert{color:var(--red)!important;font-weight:700}
 @media(max-width:1000px){.machine{grid-template-columns:1fr}.controls{border-left:0;border-top:1px solid var(--line);grid-template-columns:1fr 1fr;gap:18px 28px}.under{grid-template-columns:1fr}.legend{grid-template-columns:1fr 1fr}.detail{grid-template-columns:1fr 1fr}header{grid-template-columns:1fr}.nav button span{display:none}.nav button{text-align:center;padding:12px 0}}
 @media(max-width:620px){main{padding:0 16px 56px}header{padding:32px 0 30px}.stage{overflow-x:auto;padding:14px 0 4px}#m{width:640px;max-width:none}.hint{display:block!important}.bank b,#gatebar{font-size:16px}.bank{gap:5px 10px}.controls{grid-template-columns:1fr;padding:22px 20px}.nav{grid-template-columns:repeat(6,1fr)}.nav button{min-height:46px}.detail{grid-template-columns:1fr;gap:18px;padding:22px 20px}.verdict{padding:18px 20px;font-size:20px}.legend{grid-template-columns:1fr;gap:16px}#gatebar{margin:0;width:100%}section+section{margin-top:64px}.go{gap:8px}.go button{padding:0 11px;font-size:16px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style></head><body class="iso" data-theme="light"><main>
 <header><h1>Del norte a Los&nbsp;Robles</h1>
 <p>El viaje de un minero con turnos 7x7 o 14x14 que decide vivir en el sur: Cayumapu, Valdivia, a unos 10 minutos del aeropuerto Pichoy. Casa de 161 m² en 5.000 m², a 11.000 UF</p></header>
@@ -117,10 +124,10 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 <div><h3 id="ftitle"></h3><div id="rules"></div></div></div>
 <p class="note">Políticas y tasas referenciales, tomadas de la demo de ClaraConta: confírmalas con cada institución. UF a $39.000. La tasa se muestra sin ajuste por score. El 80% se aplica a todas, también a BancoEstado. El dividendo no incluye seguros. Esto es una simulación educativa y no reemplaza una evaluación bancaria</p></section>
 
-<section aria-labelledby="t2"><h2 id="t2">Doce etapas, del aviso a las llaves</h2>
-<p class="lead">La altura de cada pilar es la certeza de compra. La carpeta azul sube a medida que se resuelve cada duda</p>
+<section aria-labelledby="t2"><h2 id="t2">Tú apuntas, la IA te lleva</h2>
+<p class="lead">Del aviso a las llaves, el robot vuela y tú vas en sus hombros. Mientras más alto el pilar, mayor es la certeza de compra</p>
 <div class="go"><button class="main" id="play">Recorrer el viaje</button><button id="prev">Anterior</button><button id="next">Siguiente</button><p id="gatebar"></p></div>
-<div class="card" id="trip"><div class="view"><svg id="j" class="iso-svg" role="img" aria-label="Escalera de doce pilares, uno por etapa, cada uno más alto que el anterior. Al final está la casa."></svg></div>
+<div class="card" id="trip"><div class="view"><svg id="j" class="iso-svg" role="img" aria-label="Escalera de doce pilares, uno por etapa, cada uno más alto que el anterior. Un robot vuela sobre ellos con una persona en los hombros, hasta la casa."></svg></div>
 <nav class="nav" id="nav" aria-label="Etapas"></nav><div class="detail" id="detail" aria-live="polite"></div></div>
 <p class="note">Los porcentajes de certeza son ilustrativos. Las etapas 5, 6 y 7 usan los resultados de la máquina de arriba: si ninguna institución cubre el crédito, la barrera de la preaprobación se cierra</p></section>
 </main><script type="module">

@@ -188,7 +188,7 @@ const STAGES = [
   ["Aviso", 5, "Curiosidad: ve una casa en el sur mientras espera su vuelo", "¿Vivir allá calza con mi turno?", () => "El aeropuerto Pichoy queda a unos 10 minutos en auto y la ficha es clara: 11.000 UF, 161 m², 5.000 m² de terreno"],
   ["Visita 3D", 15, "Ilusión: ya se imagina adentro", "¿Cómo se vería con mi estilo?", () => "Recorre la maqueta 3D desde donde esté y prueba cinco estilos de decoración"],
   ["WhatsApp", 22, "Ganas de conversar, sin compromiso", "¿Me alcanza?", () => "Una respuesta rápida y una sola pregunta para partir: su renta aproximada"],
-  ["Carpeta única", 30, "Un poco de flojera y pudor con sus papeles", "¿Tengo que repetir esto en cada banco?", () => "Junta renta, REDEC, F22 y pie una sola vez, y la misma carpeta sirve para las siete instituciones"],
+  ["Datos una sola vez", 30, "Alivio: no tiene que repetir trámites", "¿Tengo que repetir esto en cada banco?", () => "Renta, REDEC, F22 y pie se cargan una sola vez y sirven para las siete instituciones"],
   ["Evaluación en paralelo", 45, "Ansiedad: espera el veredicto", "¿Y si un banco me rechaza?", () => { const n = results.filter((r) => r.covers).length; return n ? `Compara siete respuestas a la vez. Con los datos de arriba, ${n === 7 ? "las 7" : n + " de 7"} ${n === 1 ? "cubre" : "cubren"} el crédito y conviene ${BANKS[best.i].name}` : "Compara siete respuestas a la vez. Con los datos de arriba ninguna cubre el crédito completo, y ya sabe qué tope mover"; }],
   ["Mejora tributaria", 52, "Alivio: descubre que tiene palancas", "¿Es legal? ¿Me conviene?", () => { const r = neededRent(); return `Recibe ideas según su caso y las valida su contador antes de declarar.${r ? ` Con sus deudas y pie actuales, necesita demostrar una renta cercana a $${num(r, 1)} millones` : " Con sus deudas y pie actuales, subir la renta no basta: conviene bajar deudas o sumar pie"}`; }],
   ["Preaprobación", 62, "Orgullo: se siente comprador", "¿Me van a respetar estas condiciones?", () => best?.covers ? `Una carta con monto, tasa y vigencia: ${num(best.amount)} UF en ${BANKS[best.i].name}, ${pesos(best.quota)} al mes` : null],
@@ -241,21 +241,36 @@ function stairs() {
   return out.join("");
 }
 const jEl = $("j"); jEl.innerHTML = stairs();
-const token = document.createElementNS("http://www.w3.org/2000/svg", "g"); token.setAttribute("class", "blue");
-{ // carpeta de cartulina: respaldo con pestaña, hojas asomadas y tapa abierta con su nombre
-  const back = [[-28, 0], [28, 0], [28, 33], [-4, 33], [-8, 39], [-25, 39], [-28, 36]].map(([x, z]) => [x, 71, z]);
-  const sheet = (x, y, w, h) => `<g class="sheet">${B.poly([[x, y, 2], [x + w, y, 2], [x + w, y, h], [x, y, h]], 3)}${B.line([x + 5, y, h - 3], [x + w - 6, y, h - 3], "mid")}</g>`;
-  token.innerHTML = B.poly(back, 0) + sheet(-21, 73, 46, 38) + sheet(-25, 75, 46, 34)
-    + B.poly([[28, 71, 0], [28, 78, 0], [28, 84, 27]], 0) + B.poly([[-28, 78, 0], [28, 78, 0], [28, 84, 27], [-28, 84, 27]], 2)
-    + B.front(0, 81, 8, "Carpeta", 13.5, "hi", "middle").replace("<text", '<text style="fill:#fff"');
+const token = document.createElementNS("http://www.w3.org/2000/svg", "g"); token.setAttribute("class", "bot");
+{ // el copiloto: un robot que vuela con propulsores y lleva a la persona sentada en los hombros
+  const K = 1.7, q = (v) => v.map((n) => n * K), at = (...v) => iso(q(v), P2), zero = iso([0, 0, 0], P2);
+  const box = (x, y, z, w, d, h, r = 1, bevel = 0) => B.box(...q([x, y, z, w, d, h]), { r: r * K, bevel: bevel * K });
+  const face = (x0, x1, y, z0, z1) => B.poly([[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]].map(q), 2);
+  const limb = (pts, w, cls) => { const d = "M" + pts.map((v) => v.map((n) => n.toFixed(1)).join(" ")).join("L"); return `<g class="limb ${cls}"><path class="edge" d="${d}" stroke-width="${w * K + 2.2}"/><path class="fill" d="${d}" stroke-width="${w * K}"/></g>`; };
+  const dot = ([x, y], rad, cls) => `<circle class="${cls}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rad * K).toFixed(1)}"/>`;
+  const flame = (x) => { const [cx, cy] = at(x, 0, 0.5), f = (w, h, cls) => `<path class="${cls}" d="M${-w} 0Q${-w} ${h * 0.45} 0 ${h}Q${w} ${h * 0.45} ${w} 0Z"/>`; return `<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)})"><g class="flame">${f(8, 34, "f1") + f(4.4, 20, "f2")}</g></g>`; };
+  const legs = [-1, 1].map((s) => limb([at(s * 12 - 1, 0, 28.5), at(s * 13 - 1, 11, 27), at(s * 13 - 1, 12, 17)], 4.6, "pants") + limb([at(s * 13 - 1, 12, 15.5), at(s * 13 - 1, 15, 15)], 4.4, "shoe")).join("");
+  const [hx, hy] = at(0, -3, 57), [sx, sy] = at(6.5, -2, 46), h = (n) => n * K;
+  const head = dot([hx, hy], 8, "skin") + `<path class="hair" d="M${hx - h(8)} ${hy - h(0.6)}A${h(8)} ${h(8)} 0 0 1 ${hx + h(8)} ${hy - h(0.6)}Q${hx + h(4)} ${hy - h(4.6)} ${hx - h(1)} ${hy - h(3.6)}Q${hx - h(5)} ${hy - h(3)} ${hx - h(8)} ${hy - h(0.6)}Z"/>`
+    + dot([hx + h(0.2), hy + h(0.6)], 0.95, "ink") + dot([hx + h(5), hy + h(0.6)], 0.95, "ink") + `<path class="smile" d="M${hx + h(0.2)} ${hy + h(3.2)}Q${hx + h(2.6)} ${hy + h(5.8)} ${hx + h(5)} ${hy + h(3.2)}"/>`;
+  const arm = `<g transform="translate(${sx.toFixed(1)} ${sy.toFixed(1)})"><g class="arm"><g class="wag">${limb([[0, 0], [h(12), 0]], 4.2, "shirt") + limb([[h(14.5), 0], [h(20), 0]], 1.7, "hand") + dot([h(14), 0], 2.5, "skin")}</g></g></g>`;
+  const eyes = [-2.2, 4.9].map((x) => { const [ex, ey] = at(x, 8, 34); return `<g transform="translate(${ex.toFixed(1)} ${ey.toFixed(1)})"><path class="eye" d="M-2.6 1.6Q0 -4 2.6 1.6"/></g>`; }).join("");
+  token.innerHTML = `<g class="lean" data-c="${zero[0].toFixed(1)} ${(zero[1] - 45).toFixed(1)}"><g class="hover">` + flame(-8) + flame(8)
+    + g("dark", [-8, 8].map((x) => B.cyl(...q([x, 0, 0, 5, 5]))).join("")) + limb([at(-17, 0, 22), at(-20, 3, 15), at(-15, 11, 14)], 4.6, "metal")
+    + g("white", box(-15, -9, 5, 30, 18, 20, 6, 2)) + g("blue", box(-6.5, 9, 9, 13, 1, 10, 0.6)) + B.front(...q([0, 10, 11.2]), "IA", 14, "hi", "middle").replace("<text", '<text style="fill:#fff"')
+    + g("blue", box(-7, -7, 28, 14, 8, 21, 3.5, 1.5)) + limb([at(-7, -2, 46), at(-11, 3, 42), at(-6, 4, 42)], 4.2, "shirt")
+    + g("blue", box(-12, -2, 30, 24, 6, 7, 1)) + g("white", box(-10, -5, 26, 20, 13, 16, 5, 1.5)) + g("dark", face(-7.6, 7.6, 8, 29.5, 38.5)) + eyes
+    + dot(at(-6, 4, 42.5), 2.4, "skin") + limb([at(17, 0, 22), at(21, 3, 15), at(15, 11, 14)], 4.6, "metal") + legs + head + arm + "</g></g>";
+  jEl.appendChild(token);
 }
+const lean = token.querySelector(".lean"); let tilt = 0, prevPos = 0;
 let at = 0, pos = 0, move = null, playing = 0, jraf = 0, view = null, gateAt = 1, gateTo = 1;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-function place(p) {
-  const i = Math.min(11, Math.floor(p + 1e-6)), u = p - i, x = i * STEPX + 43 + u * STEPX, a = i * STEPX + 48, b = i * STEPX + 84;
-  let z = H(i), slot = i; if (i < 11 && x > a) { const q = Math.min(1, (x - a) / (b - a)); z = H(i) + (H(i + 1) - H(i)) * q * q * (3 - 2 * q) + Math.sin(q * Math.PI) * 9; if (q >= 1) slot = i + 1; }
-  const s = jEl.querySelector(`[data-slot="${slot}"]`); if (token.parentNode !== s) s.appendChild(token);
-  token.setAttribute("transform", translateAlong(P2, [x, 0, z])); return iso([x, 46, z], P2);
+function place(p) { // vuela por encima de los objetos, en línea continua entre pilares
+  const i = Math.min(10, Math.floor(p)), u = p - i, x = p * STEPX + 43, z = H(i) + (H(i + 1) - H(i)) * u;
+  token.setAttribute("transform", translateAlong(P2, [x, 40, z + 92]));
+  lean.setAttribute("transform", `rotate(${tilt.toFixed(2)} ${lean.dataset.c})`);
+  return iso([x, 46, z], P2);
 }
 function drawGate() { // barrera a la salida de la preaprobación, con letrero
   const x = GATE * STEPX + 70, z = H(GATE), t = (1 - gateAt) * 1.35, len = 33, c = Math.cos(t), s = Math.sin(t), y = 58, w = 8;
@@ -266,17 +281,19 @@ function drawGate() { // barrera a la salida de la preaprobación, con letrero
 }
 function frameView(focus, instant) {
   const small = jEl.clientWidth < 760, tw = small ? Math.max(330, jEl.clientWidth * 0.95) : 1320, th = small ? tw * 1.02 : 620;
-  const goal = small ? [Math.max(0, Math.min(1320 - tw, focus[0] - tw / 2)), focus[1] - th * 0.5, tw, th] : [0, 0, 1320, 620];
+  const goal = small ? [Math.max(0, Math.min(1320 - tw, focus[0] - tw / 2)), focus[1] - th * 0.66, tw, th] : [0, -54, 1320, 674];
   if (!view || instant || view[2] !== tw) view = goal; else view = view.map((v, i) => v + (goal[i] - v) * 0.12);
   jEl.setAttribute("viewBox", view.map((v) => v.toFixed(1)).join(" ")); return view.some((v, i) => Math.abs(v - goal[i]) > 0.4);
 }
 function jtick(now) {
   if (move) { move.t0 ??= now; const q = Math.min(1, (now - move.t0) / move.ms); pos = move.from + (move.to - move.from) * ease(q); if (q >= 1) move = null; }
   gateAt += (gateTo - gateAt) * 0.14; if (Math.abs(gateTo - gateAt) < 0.004) gateAt = gateTo; drawGate();
-  const spot = place(pos), busy = frameView(at === reach() ? spot : iso([at * STEPX + 43, 46, H(at)], P2)); jraf = busy || move || gateAt !== gateTo ? requestAnimationFrame(jtick) : 0;
+  const want = Math.max(-13, Math.min(13, (pos - prevPos) * 420)); prevPos = pos; tilt += (want - tilt) * 0.12; if (!move && Math.abs(tilt) < 0.05) tilt = 0;
+  token.classList.toggle("fly", !!move);
+  const spot = place(pos), busy = frameView(at === reach() ? spot : iso([at * STEPX + 43, 46, H(at)], P2)); jraf = busy || move || tilt || gateAt !== gateTo ? requestAnimationFrame(jtick) : 0;
 }
-const jrun = () => { if (still.matches) { pos = reach(); move = null; gateAt = gateTo; drawGate(); place(pos); frameView(iso([at * STEPX + 43, 46, H(at)], P2), true); } else if (!jraf) jraf = requestAnimationFrame(jtick); };
-const open = () => !!best?.covers, reach = () => (open() ? at : Math.min(at, GATE)); // la carpeta no pasa la barrera cerrada
+const jrun = () => { if (still.matches) { pos = prevPos = reach(); move = null; tilt = 0; gateAt = gateTo; drawGate(); place(pos); frameView(iso([at * STEPX + 43, 46, H(at)], P2), true); } else if (!jraf) jraf = requestAnimationFrame(jtick); };
+const open = () => !!best?.covers, reach = () => (open() ? at : Math.min(at, GATE)); // el robot no pasa la barrera cerrada
 const send = () => { move = Math.abs(reach() - pos) < 1e-3 ? null : { from: pos, to: reach(), ms: Math.min(3200, 1100 + 260 * Math.abs(reach() - pos)) }; };
 function goTo(i) { at = Math.max(0, Math.min(11, i)); send(); paint(); jrun(); }
 function paint() {
@@ -284,6 +301,7 @@ function paint() {
   [...$("nav").children].forEach((b, i) => { b.className = i < at ? "done" : !open() && i >= GATE ? "off" : ""; i === at ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"); });
   jEl.querySelectorAll("[data-cap]").forEach((c, i) => c.setAttribute("class", "cap" + (i <= reach() ? " on" : "")));
   $("detail").innerHTML = `<div><h3>${name}</h3><p class="pct">${pct}%<small>certeza de compra, ilustrativa</small></p></div><dl><dt>Qué siente</dt><dd>${feel}</dd></dl><dl><dt>Qué lo frena</dt><dd>${doubt}</dd></dl><dl><dt>Qué lo resuelve</dt><dd>${text ?? `<span class="alert">La barrera está cerrada.</span> ${best ? `Faltan ${num(best.asked - best.amount)} UF: más pie, menos deudas o más renta la abren` : "Primero hay que bajar deudas"}`}${blocked && at > GATE ? ' <span class="alert">Con los datos de arriba, el viaje se detiene en la preaprobación</span>' : ""}</dd></dl>`;
+  token.classList.toggle("wait", blocked); token.classList.toggle("won", at === 11 && !blocked);
   $("prev").disabled = at === 0; $("next").disabled = at === 11;
 }
 function journeyUpdate() {
